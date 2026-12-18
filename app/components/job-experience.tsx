@@ -1,7 +1,8 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { IconArrowRight, IconPlus } from "@tabler/icons-react";
 import { useId, useState, type ReactNode } from "react";
+import { iconProps } from "./icon-props";
 
 export interface JobBullet {
   /** Bold lead-in, rendered in the foreground colour. */
@@ -41,11 +42,11 @@ export function JobExperience({
   const panelId = useId();
 
   return (
-    <div className="border-b border-border">
+    <div className="border-b border-separator">
       {/* The toggle button stretches over the whole row via its ::after overlay,
           so the company link can sit outside it (links can't nest in buttons)
           and is lifted above the overlay with z-10. */}
-      <div className="relative py-6 transition-opacity hover:opacity-[0.78] active:opacity-60 active:duration-0">
+      <div className="group relative py-6">
         <div className="flex items-baseline justify-between gap-6">
           <div className="flex flex-wrap items-center gap-x-[11px] gap-y-1.5 text-base font-medium text-foreground">
             <h3 className="m-0">
@@ -55,7 +56,7 @@ export function JobExperience({
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpen((v) => !v)}
-                className="text-left after:absolute after:inset-0 after:rounded-md after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                className="cursor-pointer text-left after:absolute after:inset-0 after:rounded-md after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
               >
                 {role}
               </button>
@@ -68,7 +69,7 @@ export function JobExperience({
                 href={companyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative z-10 font-medium text-primary no-underline hover:underline"
+                className="relative z-10 font-medium text-primary no-underline"
               >
                 {company}
               </a>
@@ -76,7 +77,7 @@ export function JobExperience({
               <span className="text-primary">{company}</span>
             )}
             {current && (
-              <span className="rounded-full border border-primary px-2.5 py-1 font-roboto-mono text-label font-medium uppercase leading-none tracking-[0.12em] text-primary">
+              <span className="rounded-full border border-separator px-2.5 py-1 font-roboto-mono text-label font-medium uppercase leading-none tracking-[0.12em] text-muted-foreground">
                 Current
               </span>
             )}
@@ -85,10 +86,12 @@ export function JobExperience({
             <span className="font-roboto-mono text-meta font-medium leading-none tracking-[0.04em] text-muted-foreground/60">
               {timeFrame}
             </span>
-            <ChevronDown
-              aria-hidden
-              className={`size-[18px] flex-none text-muted-foreground/45 transition-transform duration-300 ease-out motion-reduce:transition-none ${
-                open ? "rotate-180" : ""
+            <IconPlus
+              {...iconProps}
+              className={`flex-none transition-[color,transform] duration-200 ease-out motion-reduce:transition-none ${
+                open
+                  ? "rotate-45 text-foreground"
+                  : "text-muted-foreground/50 group-has-[button:focus-visible]:text-foreground [@media(hover:hover)]:group-has-[button:hover]:text-foreground"
               }`}
             />
           </span>
@@ -120,11 +123,12 @@ export function JobExperience({
               {bullets.map((bullet, i) => (
                 <li
                   key={i}
-                  className="flex gap-[13px] text-body text-muted-foreground"
+                  className="flex gap-[13px] text-body text-muted-foreground/90 dark:text-muted-foreground/75"
                 >
-                  <span aria-hidden className="flex-none text-primary">
-                    →
-                  </span>
+                  <IconArrowRight
+                    {...iconProps}
+                    className="mt-1 flex-none text-primary"
+                  />
                   <span>
                     <strong className="font-medium text-foreground">
                       {bullet.lead}

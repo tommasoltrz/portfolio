@@ -18,7 +18,7 @@ export function Section({ title, hint, bodyClassName, children }: SectionProps) 
         <h2>{title}</h2>
         {hint && <span>{hint}</span>}
       </div>
-      <div className={cn("mt-3.5 border-t border-border", bodyClassName)}>
+      <div className={cn("mt-3.5 border-t border-separator", bodyClassName)}>
         {children}
       </div>
     </section>

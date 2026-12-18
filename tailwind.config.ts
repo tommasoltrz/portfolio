@@ -16,7 +16,9 @@ export default {
   		},
   		// Small type scale in rem so it follows the user's font-size setting.
   		fontSize: {
-  			body: ['0.9375rem', { lineHeight: '1.6' }],
+        h3: ['1rem', { lineHeight: '1.40625rem', fontWeight: '550', letterSpacing: '-0.1px' }],
+        intro: ['1rem', { lineHeight: '1.625' }],
+        body: ['0.9375rem', { lineHeight: '1.6', fontWeight: '450' }],
   			meta: ['0.8125rem', { lineHeight: '1.6' }],
   			label: ['0.6875rem', { lineHeight: '1rem' }]
   		},
@@ -52,6 +54,7 @@ export default {
   				foreground: 'hsl(var(--destructive-foreground))'
   			},
   			border: 'hsl(var(--border))',
+        separator: 'hsl(var(--separator))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
   			chart: {

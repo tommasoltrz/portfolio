@@ -1,11 +1,11 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Sun } from "lucide-react";
-import { Moon } from "lucide-react";
+import { IconMoon, IconSun } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 import { flushSync } from "react-dom";
+import { iconProps } from "./icon-props";
 
 export function ThemeToggle() {
   // Only read/written, never rendered, so a ref avoids a needless re-render.
@@ -39,8 +39,14 @@ export function ThemeToggle() {
       size="icon"
       className="rounded-full transition-[color,background-color,transform] duration-100 ease-out active:scale-90"
     >
-      <Moon className="h-5 w-5 rotate-0 scale-100 transition-all motion-reduce:transition-none dark:-rotate-90 dark:scale-0" />
-      <Sun className="absolute h-5 w-5 rotate-90 scale-0 transition-all motion-reduce:transition-none dark:rotate-0 dark:scale-100" />
+      <IconMoon
+        {...iconProps}
+        className="rotate-0 scale-100 transition-all motion-reduce:transition-none dark:-rotate-90 dark:scale-0"
+      />
+      <IconSun
+        {...iconProps}
+        className="absolute rotate-90 scale-0 transition-all motion-reduce:transition-none dark:rotate-0 dark:scale-100"
+      />
     </Button>
   );
 }
