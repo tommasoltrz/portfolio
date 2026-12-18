@@ -63,7 +63,7 @@ function CompanyLink({
 export default function Home() {
   return (
     <>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 [&>p]:text-intro">
         <p className="max-w-[42rem]">
           Hi 👋 I&apos;m a software engineer moving pixels in the world wide
           web.

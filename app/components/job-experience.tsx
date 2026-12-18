@@ -77,7 +77,7 @@ export function JobExperience({
               <span className="text-primary">{company}</span>
             )}
             {current && (
-              <span className="rounded-full border border-primary px-2.5 py-1 font-roboto-mono text-label font-medium uppercase leading-none tracking-[0.12em] text-primary">
+              <span className="rounded-full border border-separator px-2.5 py-1 font-roboto-mono text-label font-medium uppercase leading-none tracking-[0.12em] text-muted-foreground">
                 Current
               </span>
             )}
@@ -123,7 +123,7 @@ export function JobExperience({
               {bullets.map((bullet, i) => (
                 <li
                   key={i}
-                  className="flex gap-[13px] text-body text-muted-foreground"
+                  className="flex gap-[13px] text-body text-muted-foreground/90 dark:text-muted-foreground/75"
                 >
                   <IconArrowRight
                     {...iconProps}
