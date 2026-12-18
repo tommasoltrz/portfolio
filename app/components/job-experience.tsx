@@ -53,6 +53,7 @@ export function JobExperience({
               <button
                 type="button"
                 id={triggerId}
+                aria-label={`${role} at ${company}`}
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpen((v) => !v)}
@@ -104,6 +105,7 @@ export function JobExperience({
         id={panelId}
         role="region"
         aria-labelledby={triggerId}
+        inert={!open}
         className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
@@ -112,7 +114,7 @@ export function JobExperience({
             the 0fr row can collapse it fully; padding lives on the inner box so
             it gets clipped along with the content. */}
         <div className="overflow-hidden">
-          <div inert={!open} className="max-w-[720px] pb-7 pt-0.5">
+          <div className="max-w-[720px] pb-7 pt-0.5">
             <p className="mb-5 text-body text-muted-foreground">
               {intro}
             </p>
