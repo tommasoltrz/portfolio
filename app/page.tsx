@@ -65,8 +65,7 @@ export default function Home() {
     <>
       <div className="flex flex-col gap-4">
         <p className="max-w-[42rem]">
-          Hi 👋 <br />
-          I&apos;m a software engineer moving pixels in the world wide
+          Hi 👋 I&apos;m a software engineer moving pixels in the world wide
           web.
         </p>
         <p className="max-w-[42rem]">
