@@ -9,7 +9,7 @@ export function Header() {
         className="flex items-center gap-3 no-underline text-foreground hover:text-foreground sm:gap-5"
       >
         <Image
-          src="/profile.jpg"
+          src="/profile-terracotta.webp"
           alt="Tommaso Laterza"
           width={112}
           height={112}

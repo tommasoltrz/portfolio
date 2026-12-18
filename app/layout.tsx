@@ -98,7 +98,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <TooltipProvider>
-            <div className="relative grid grid-rows-[auto_1fr_auto] items-center min-h-screen p-4 pt-20 pb-10 gap-16 sm:p-20 sm:pt-32 sm:pb-10 max-w-[930px] mx-auto">
+            <div className="relative grid grid-rows-[auto_1fr_auto] items-center min-h-screen p-4 pt-20 pb-10 gap-16 sm:p-20 sm:pt-32 sm:pb-10 max-w-[830px] mx-auto">
               <FloatingControls />
               <Header />
               <main className="mb-8">{children}</main>

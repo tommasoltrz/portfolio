@@ -8,6 +8,7 @@ export interface SideProjectProps {
   badges: string[];
   url: string;
   icon: string;
+  iconClassName?: string;
   /** Optional icon variant shown in dark mode. */
   iconDark?: string;
 }
@@ -20,6 +21,7 @@ export function SideProject({
   badges,
   url,
   icon,
+  iconClassName,
   iconDark,
 }: SideProjectProps) {
   return (
@@ -27,14 +29,14 @@ export function SideProject({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-start gap-4 md:items-center border-b border-border py-[18px] font-normal text-foreground no-underline hover:text-foreground"
+      className="group flex items-start gap-4 md:items-center border-b border-separator py-[18px] font-normal text-foreground no-underline hover:text-foreground"
     >
       <Image
         src={icon}
         alt=""
         width={40}
         height={40}
-        className={cn(iconClass, iconDark && "dark:hidden")}
+        className={cn(iconClass, iconClassName, iconDark && "dark:hidden")}
       />
       {iconDark && (
         <Image
@@ -42,13 +44,13 @@ export function SideProject({
           alt=""
           width={40}
           height={40}
-          className={cn(iconClass, "hidden dark:block")}
+          className={cn(iconClass, iconClassName, "hidden dark:block")}
         />
       )}
       {/* Badges sit under the text on mobile, on the right from md up. */}
       <div className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-center md:gap-4">
         <div className="flex min-w-0 flex-1 flex-col">
-          <h3 className="text-base font-medium text-foreground transition-colors duration-200 group-hover:text-primary group-hover:underline group-focus-visible:text-primary group-focus-visible:underline motion-reduce:transition-none">
+          <h3 className="transition-colors duration-200 group-hover:text-primary group-hover:underline group-focus-visible:text-primary group-focus-visible:underline motion-reduce:transition-none">
             {name}
           </h3>
           <p className="text-body text-muted-foreground">{description}</p>

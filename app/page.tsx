@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { JobExperience } from "./components/job-experience";
 import { SpotifyNowPlaying } from "./components/spotify-now-playing";
 import { SkillCategory } from "./components/skill-category";
@@ -12,38 +13,100 @@ export const metadata: Metadata = {
   },
 };
 
+function CompanyLink({
+  href,
+  logo,
+  darkLogo,
+  logoClassName = "",
+  children,
+}: {
+  href: string;
+  logo: string;
+  darkLogo?: string;
+  logoClassName?: string;
+  children: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="whitespace-nowrap"
+    >
+      <span
+        className={`mr-[5px] inline-block size-[18px] overflow-hidden rounded-[4px] align-[-3px] ${logoClassName}`}
+      >
+        <Image
+          src={logo}
+          alt=""
+          width={18}
+          height={18}
+          unoptimized
+          className={darkLogo ? "dark:hidden" : undefined}
+        />
+        {darkLogo && (
+          <Image
+            src={darkLogo}
+            alt=""
+            width={18}
+            height={18}
+            unoptimized
+            className="hidden dark:block"
+          />
+        )}
+      </span>
+      {children}
+    </a>
+  );
+}
+
 export default function Home() {
   return (
     <>
-      <div className="flex max-w-[42rem] flex-col gap-4">
-        <p>
+      <div className="flex flex-col gap-4">
+        <p className="max-w-[42rem]">
           Hi 👋 <br />
           I&apos;m a software engineer moving pixels in the world wide
           web.
         </p>
-        <p>
+        <p className="max-w-[42rem]">
           I build and lead web platforms at scale. I specialize in frontend
           architecture and design systems, and work best at the intersection of
           design and engineering.
         </p>
         <p>
           A decade across the{" "}
-          <a href="https://www.arduino.cc" target="_blank">
+          <CompanyLink
+            href="https://www.arduino.cc"
+            logo="/companies/arduino.png"
+            logoClassName="bg-[#00979d] p-px"
+          >
             Arduino
-          </a>{" "}
+          </CompanyLink>{" "}
           ecosystem,{" "}
-          <a href="https://www.frogdesign.com" target="_blank">
-            frog
-          </a>
+          <CompanyLink href="https://www.frogdesign.com" logo="/companies/frog.png">
+            frog design
+          </CompanyLink>
           ,{" "}
-          <a href="https://www.lastminute.com" target="_blank">
+          <CompanyLink
+            href="https://www.lastminute.com"
+            logo="/companies/lastminute.png"
+          >
             lastminute.com
-          </a>
-          , and now{" "}
-          <a href="https://www.stedi.com" target="_blank">
-            Stedi
-          </a>
-          .
+          </CompanyLink>
+          ,{" "}
+          <span className="whitespace-nowrap">
+            and now{" "}
+            <CompanyLink
+              href="https://www.stedi.com"
+              logo="/companies/stedi-reversed.svg"
+              darkLogo="/companies/stedi.png"
+              logoClassName="bg-[#183657] dark:bg-transparent"
+            >
+              Stedi
+            </CompanyLink>
+            .
+          </span>
         </p>
       </div>
 
@@ -221,27 +284,12 @@ export default function Home() {
             icon="/projects/stingray.png"
           />
           <SideProject
-            name="Moppo"
-            description="A Mac cleaner that shows what’s safe to remove"
+            name="Anguria Studio"
+            description="A set of utility apps for Mac"
             badges={["macOS", "Open source"]}
-            url="https://anguria.studio/moppo/"
-            icon="/projects/moppo.png"
-          />
-          <SideProject
-            name="Paguro"
-            description="A native Mac workspace for your web apps"
-            badges={["macOS", "Open source"]}
-            url="https://anguria.studio/paguro/"
-            icon="/projects/paguro-light.png"
-            iconDark="/projects/paguro-dark.png"
-          />
-          <SideProject
-            name="Obolo"
-            description="A native subscription tracker for spending and renewals"
-            badges={["macOS", "Open source"]}
-            url="https://anguria.studio/obolo/"
-            icon="/projects/obolo-light.webp"
-            iconDark="/projects/obolo-dark.webp"
+            url="https://anguria.studio/"
+            icon="/projects/anguria-studio.png"
+            iconClassName="mac-app-tile"
           />
       </Section>
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const navLink =
-  "font-medium no-underline text-muted-foreground/60 transition-colors hover:text-foreground";
+  "font-medium text-muted-foreground/60 transition-colors hover:text-primary focus-visible:text-primary";
 
 export function Footer() {
   return (

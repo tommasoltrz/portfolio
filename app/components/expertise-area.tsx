@@ -11,12 +11,9 @@ export function ExpertiseArea({ title, description }: ExpertiseAreaProps) {
   return (
     <section
       aria-labelledby={id}
-      className="flex flex-col gap-2 border-b border-border py-[22px] md:flex-row md:items-start md:gap-8"
+      className="flex flex-col gap-2 border-b border-separator py-[22px] md:flex-row md:items-start md:gap-8"
     >
-      <h3
-        id={id}
-        className="text-base font-medium text-foreground md:w-[280px] md:flex-none"
-      >
+      <h3 id={id} className="md:w-[280px] md:flex-none">
         {title}
       </h3>
       <p className="text-body text-muted-foreground md:flex-1">
