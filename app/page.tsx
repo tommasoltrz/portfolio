@@ -143,6 +143,9 @@ export default function Home() {
             .
           </span>
         </p>
+        <p className="max-w-[42rem]">
+          Always happy to chat about interesting projects and opportunities.
+        </p>
       </div>
 
       <Section title="Experience" hint="Expand for details">
