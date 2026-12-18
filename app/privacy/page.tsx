@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/metadata";
+import { displayEmail } from "@/lib/profile";
 
 export const metadata = createPageMetadata({
   path: "/privacy",
@@ -78,7 +79,7 @@ export default function PrivacyPage() {
           If you contact me directly, I use the information you provide to respond
           to your message. For questions about this policy or requests concerning
           your personal data, contact{" "}
-          <span className="text-foreground">tommasoltrz [at] gmail.com</span>.
+          <span className="text-foreground">{displayEmail}</span>.
         </p>
         <p className="text-muted-foreground">
           Where applicable, you may request access, correction or deletion of

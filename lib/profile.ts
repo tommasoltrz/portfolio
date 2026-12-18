@@ -2,6 +2,7 @@ export const profile = {
   name: "Tommaso Laterza",
   url: "https://tommasolaterza.com/",
   image: "/profile-terracotta.webp",
+  email: "tommasoltrz@gmail.com",
   jobTitle: "Staff Frontend Engineer",
   employer: {
     name: "Stedi",
@@ -10,3 +11,5 @@ export const profile = {
   linkedIn: "https://www.linkedin.com/in/tommaso-laterza/",
   github: "https://github.com/tommasoltrz",
 } as const;
+
+export const displayEmail = profile.email.replace("@", " [at] ");

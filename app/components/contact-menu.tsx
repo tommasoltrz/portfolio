@@ -10,7 +10,7 @@ const links = [
     label: "LinkedIn",
   },
   {
-    href: "mailto:tommasoltrz@gmail.com",
+    href: `mailto:${profile.email}`,
     icon: IconMail,
     label: "Email",
   },

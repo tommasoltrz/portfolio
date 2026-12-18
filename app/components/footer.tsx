@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { displayEmail } from "@/lib/profile";
 
 const navLink =
   "font-medium text-muted-foreground/60 transition-colors hover:text-primary focus-visible:text-primary";
@@ -9,7 +10,7 @@ export function Footer() {
       <span className="normal-case tracking-[0.02em] text-muted-foreground/80">
         Drop me a line at{" "}
         <span className="whitespace-nowrap text-foreground">
-          tommasoltrz [at] gmail.com
+          {displayEmail}
         </span>
       </span>
       <div className="flex items-center gap-[22px]">
