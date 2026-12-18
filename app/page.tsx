@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { profile } from "@/lib/profile";
 import { JobExperience } from "./components/job-experience";
 import { SpotifyNowPlaying } from "./components/spotify-now-playing";
 import { SkillCategory } from "./components/skill-category";
@@ -10,6 +11,35 @@ import { SideProject } from "./components/side-project";
 export const metadata: Metadata = {
   alternates: {
     canonical: "/",
+  },
+};
+
+const profilePage = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: profile.url,
+  name: profile.name,
+  mainEntity: {
+    "@type": "Person",
+    name: profile.name,
+    url: profile.url,
+    image: new URL(profile.image, profile.url).href,
+    jobTitle: profile.jobTitle,
+    worksFor: {
+      "@type": "Organization",
+      ...profile.employer,
+    },
+    sameAs: [profile.linkedIn, profile.github],
+    knowsAbout: [
+      "Frontend architecture",
+      "Design systems",
+      "Technical leadership",
+      "React",
+      "React Server Components",
+      "Next.js",
+      "TypeScript",
+      "Web accessibility",
+    ],
   },
 };
 
@@ -63,6 +93,12 @@ function CompanyLink({
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(profilePage).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="flex flex-col gap-4 [&>p]:text-intro">
         <p className="max-w-[42rem]">
           Hi 👋 I&apos;m a software engineer moving pixels in the world wide
@@ -97,12 +133,12 @@ export default function Home() {
           <span className="whitespace-nowrap">
             and now{" "}
             <CompanyLink
-              href="https://www.stedi.com"
+              href={profile.employer.url}
               logo="/companies/stedi-reversed.svg"
               darkLogo="/companies/stedi.png"
               logoClassName="bg-[#183657] dark:bg-transparent"
             >
-              Stedi
+              {profile.employer.name}
             </CompanyLink>
             .
           </span>
@@ -111,9 +147,9 @@ export default function Home() {
 
       <Section title="Experience" hint="Expand for details">
           <JobExperience
-            role="Staff Frontend Engineer"
-            company="Stedi"
-            companyUrl="https://www.stedi.com"
+            role={profile.jobTitle}
+            company={profile.employer.name}
+            companyUrl={profile.employer.url}
             timeFrame="2026"
             current
             summary="Building the web product for the world's only API-first healthcare clearinghouse with React, Next.js, and TypeScript."
