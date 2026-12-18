@@ -19,7 +19,7 @@ export function Header() {
           alt=""
           width={112}
           height={112}
-          priority
+          preload
           className="h-10 w-10 rounded-full bg-muted object-cover sm:h-12 sm:w-12"
         />
         <Name className="text-lg font-[550]">{profile.name}</Name>
