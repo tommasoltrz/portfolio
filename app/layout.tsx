@@ -61,10 +61,7 @@ export const metadata: Metadata = {
     creator: "@tommasolaterza",
   },
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon.png", type: "image/png", sizes: "32x32" },
-    ],
+    icon: { url: "/favicon.png", type: "image/png", sizes: "512x512" },
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
 };
