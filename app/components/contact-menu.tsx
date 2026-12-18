@@ -1,3 +1,5 @@
+"use client";
+
 import { IconBrandGithub, IconBrandLinkedin, IconMail } from "@tabler/icons-react";
 import { Tooltip } from "@/components/ui/tooltip";
 import { profile } from "@/lib/profile";
