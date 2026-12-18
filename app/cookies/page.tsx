@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/cookies",
-  },
+export const metadata = createPageMetadata({
+  path: "/cookies",
   title: "Cookies and Browser Storage",
-  description: "Cookie-free analytics and how this portfolio remembers your theme",
-};
+  description:
+    "How this portfolio counts visits without analytics cookies and remembers your light or dark theme using local storage.",
+});
 
 export default function CookiesPage() {
   return (

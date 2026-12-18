@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import { createPageMetadata } from "@/lib/metadata";
 import { profile } from "@/lib/profile";
 import { JobExperience } from "./components/job-experience";
 import { SpotifyNowPlaying } from "./components/spotify-now-playing";
@@ -8,11 +8,19 @@ import { ExpertiseArea } from "./components/expertise-area";
 import { Section } from "./components/section";
 import { SideProject } from "./components/side-project";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/",
+const title = `${profile.name} — ${profile.jobTitle}`;
+
+export const metadata = createPageMetadata({
+  path: "/",
+  title,
+  description: `I’m a ${profile.jobTitle} at ${profile.employer.name}. I specialize in frontend architecture and design systems, building web platforms with React, Next.js, and TypeScript.`,
+  image: {
+    url: "/social-preview.png",
+    width: 1200,
+    height: 630,
+    alt: title,
   },
-};
+});
 
 const profilePage = {
   "@context": "https://schema.org",

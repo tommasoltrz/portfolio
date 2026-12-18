@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/privacy",
-  },
+export const metadata = createPageMetadata({
+  path: "/privacy",
   title: "Privacy Policy",
-  description: "How this portfolio handles visit and contact link analytics and browser storage",
-};
+  description:
+    "How I use analytics to count visits and clicks on contact links, and what this portfolio stores in your browser.",
+});
 
 export default function PrivacyPage() {
   return (
