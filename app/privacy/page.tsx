@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/metadata";
+import { displayEmail } from "@/lib/profile";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/privacy",
-  },
+export const metadata = createPageMetadata({
+  path: "/privacy",
   title: "Privacy Policy",
-  description: "How this portfolio handles visit and contact link analytics and browser storage",
-};
+  description:
+    "How I use analytics to count visits and clicks on contact links, and what this portfolio stores in your browser.",
+});
 
 export default function PrivacyPage() {
   return (
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
           If you contact me directly, I use the information you provide to respond
           to your message. For questions about this policy or requests concerning
           your personal data, contact{" "}
-          <span className="text-foreground">tommasoltrz [at] gmail.com</span>.
+          <span className="text-foreground">{displayEmail}</span>.
         </p>
         <p className="text-muted-foreground">
           Where applicable, you may request access, correction or deletion of

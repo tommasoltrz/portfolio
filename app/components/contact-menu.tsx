@@ -1,20 +1,21 @@
 import { IconBrandGithub, IconBrandLinkedin, IconMail } from "@tabler/icons-react";
 import { Tooltip } from "@/components/ui/tooltip";
+import { profile } from "@/lib/profile";
 import { iconProps } from "./icon-props";
 
 const links = [
   {
-    href: "https://www.linkedin.com/in/tommaso-laterza/",
+    href: profile.linkedIn,
     icon: IconBrandLinkedin,
     label: "LinkedIn",
   },
   {
-    href: "mailto:tommasoltrz@gmail.com",
+    href: `mailto:${profile.email}`,
     icon: IconMail,
     label: "Email",
   },
   {
-    href: "https://github.com/tommasoltrz",
+    href: profile.github,
     icon: IconBrandGithub,
     label: "GitHub",
   },
@@ -28,7 +29,7 @@ export function ContactMenu() {
           <a
             href={href}
             target={href.startsWith("mailto") ? undefined : "_blank"}
-            rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+            rel={href.startsWith("mailto") ? undefined : "me noopener noreferrer"}
             aria-label={label}
             data-umami-event={`${label} click`}
             className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground no-underline transition-[color,background-color,transform] duration-100 ease-out hover:bg-accent active:scale-90 hover:text-accent-foreground sm:h-9 sm:w-9"

@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import { createPageMetadata } from "@/lib/metadata";
+import { profile } from "@/lib/profile";
 import { JobExperience } from "./components/job-experience";
 import { SpotifyNowPlaying } from "./components/spotify-now-playing";
 import { SkillCategory } from "./components/skill-category";
@@ -7,9 +8,46 @@ import { ExpertiseArea } from "./components/expertise-area";
 import { Section } from "./components/section";
 import { SideProject } from "./components/side-project";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/",
+const title = `${profile.name} — ${profile.jobTitle}`;
+
+export const metadata = createPageMetadata({
+  path: "/",
+  title,
+  description: `I’m a ${profile.jobTitle} at ${profile.employer.name}. I specialize in frontend architecture and design systems, building web platforms with React, Next.js, and TypeScript.`,
+  image: {
+    url: "/social-preview.png",
+    width: 1200,
+    height: 630,
+    alt: title,
+  },
+});
+
+const profilePage = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: profile.url,
+  name: profile.name,
+  mainEntity: {
+    "@type": "Person",
+    name: profile.name,
+    url: profile.url,
+    image: new URL(profile.image, profile.url).href,
+    jobTitle: profile.jobTitle,
+    worksFor: {
+      "@type": "Organization",
+      ...profile.employer,
+    },
+    sameAs: [profile.linkedIn, profile.github],
+    knowsAbout: [
+      "Frontend architecture",
+      "Design systems",
+      "Technical leadership",
+      "React",
+      "React Server Components",
+      "Next.js",
+      "TypeScript",
+      "Web accessibility",
+    ],
   },
 };
 
@@ -63,6 +101,12 @@ function CompanyLink({
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(profilePage).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="flex flex-col gap-4 [&>p]:text-intro">
         <p className="max-w-[42rem]">
           Hi 👋 I&apos;m a software engineer moving pixels in the world wide
@@ -97,23 +141,26 @@ export default function Home() {
           <span className="whitespace-nowrap">
             and now{" "}
             <CompanyLink
-              href="https://www.stedi.com"
+              href={profile.employer.url}
               logo="/companies/stedi-reversed.svg"
               darkLogo="/companies/stedi.png"
               logoClassName="bg-[#183657] dark:bg-transparent"
             >
-              Stedi
+              {profile.employer.name}
             </CompanyLink>
             .
           </span>
+        </p>
+        <p className="max-w-[42rem]">
+          Always happy to chat about interesting projects and opportunities.
         </p>
       </div>
 
       <Section title="Experience" hint="Expand for details">
           <JobExperience
-            role="Staff Frontend Engineer"
-            company="Stedi"
-            companyUrl="https://www.stedi.com"
+            role={profile.jobTitle}
+            company={profile.employer.name}
+            companyUrl={profile.employer.url}
             timeFrame="2026"
             current
             summary="Building the web product for the world's only API-first healthcare clearinghouse with React, Next.js, and TypeScript."
@@ -327,9 +374,7 @@ export default function Home() {
           />
       </Section>
 
-      <Section title="Recently played" bodyClassName="pt-6">
-          <SpotifyNowPlaying />
-      </Section>
+      <SpotifyNowPlaying />
     </>
   );
 }

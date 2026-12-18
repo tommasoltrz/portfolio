@@ -1,43 +1,44 @@
 # Tommaso Laterza
 
-> Personal portfolio of Tommaso Laterza, an Italian Staff Frontend Engineer who builds and leads web platforms at scale. He specializes in frontend architecture and design systems, and works at the intersection of design vision and technical reality.
+> I’m a Staff Frontend Engineer at Stedi. I specialize in frontend architecture and design systems, building web platforms with React, Next.js, and TypeScript.
 
-The site is a single page covering experience, areas of expertise and current stack. Contact: tommasoltrz [at] gmail.com.
+Always happy to chat about interesting projects and opportunities. Contact me at tommasoltrz [at] gmail.com.
+
+### Areas of expertise
+
+- Technical leadership — I set architectural direction, mentor engineers, and help teams improve code quality and delivery.
+- Fullstack architecture — I use Next.js and Node.js to build and maintain high-performance web platforms.
+- Data-informed delivery — I work with data teams to measure conversion and evaluate changes through A/B testing.
+- Design systems — I work with designers to turn Figma designs into reusable components and design tokens.
+
+### How I build today
+
+- Core architecture — Next.js, React, React Server Components (RSC), TypeScript, Node.js
+- Design & UI — Design systems, Storybook, Figma, web accessibility (a11y), Radix UI
+- State & data — REST, GraphQL, TanStack Query, Zustand
+- DevOps & testing — Docker, GitHub Actions, Cypress, Grafana, Sentry
+- AI-assisted engineering — LLMs for coding, debugging, observability, delivery automation
 
 ## Experience
 
-- Staff Frontend Engineer at [Stedi](https://www.stedi.com) (2026 – present): building the web product for an API-first healthcare clearinghouse with React, Next.js and TypeScript, and contributing to its design language system.
-- Lead Product Engineer at [lastminute.com](https://www.lastminute.com) (2023 – 2026): led the Next.js / RSC re-platforming of weg.de and the company-wide multi-brand Design System; A/B-validated work lifted CTR 15% and conversion ~4%.
-- Senior Frontend Engineer at BOOM (2022): built in-browser image-editing tools for an automated visual-content platform.
-- Design Technologist at [frog](https://www.frogdesign.com) (2018 – 2022): frontend architecture, hi-fi prototypes and component libraries for Fortune 500 clients.
-- Design Technologist at [Arduino](https://www.arduino.cc) (2015 – 2018): core developer of the Casa Jasmina open-source smart-home lab; author of docs, libraries and tutorials for makers.
-
-## Expertise
-
-- Technical leadership: architectural direction, mentoring, code-quality and delivery standards.
-- Fullstack & architecture: Next.js and Node.js for performance, A/B testing and long-term stability.
-- Data-informed delivery: KPIs, conversion and A/B testing with data teams.
-- Design systems & tooling: building design systems and bridging design and code.
+- [Stedi](https://www.stedi.com) — Staff Frontend Engineer (2026 – present). I build the web application and accessible React components for Stedi’s design system. Stedi’s healthcare APIs handle X12 HIPAA transactions for eligibility, claims, and remittances without requiring customers to manage EDI connections.
+- [lastminute.com](https://www.lastminute.com) — Lead Product Engineer (2023 – 2026). I led the migration of weg.de to Next.js and React Server Components and built a multi-brand design token system for dozens of white-label applications. A/B tests showed a 15% lift in click-through rate and about 4% in conversion, peaking at 10%. I built dashboards with Grafana, Google Analytics, and Sentry to track the impact.
+- [BOOM](https://www.linkedin.com/company/boom-imagestudio/) — Senior Frontend Engineer (2022). I built in-browser image editing tools for large visual assets, mentored junior engineers, and set code quality standards.
+- [frog design](https://www.frogdesign.com) — Design Technologist (2018 – 2022). I developed frontend architecture, prototypes, and component libraries for Fortune 500 clients in automotive, retail, and insurance. I also helped modernize a telecommunications platform using React.
+- [Arduino](https://www.arduino.cc) — Design Technologist (2015 – 2018). I was a core developer of Casa Jasmina, an open-source smart home lab created with Bruce Sterling. I built interfaces for connected devices, wrote libraries and tutorials for makers, and taught IoT workshops across Europe.
 
 ## Side projects
 
-- [Stingray](https://www.stingraynav.com/): decodes AIS and VDR recordings into an interactive incident reconstruction, in the browser.
-- [Anguria Studio](https://anguria.studio/) offers a set of open-source utility apps for Mac.
-
-## Stack
-
-- Core: Next.js, React, RSC, TypeScript, Node.js
-- Design & UI: Design Systems, Storybook, Figma, accessibility, Radix UI
-- State & data: REST, GraphQL, TanStack Query, Zustand
-- DevOps & testing: Docker, GitHub Actions, Cypress, Grafana, Sentry
+- [Stingray](https://www.stingraynav.com/) — A web app that decodes AIS and VDR recordings for maritime incident reconstruction.
+- [Anguria Studio](https://anguria.studio/) — A collection of open-source utility apps for macOS.
 
 ## Links
 
-- [Portfolio](https://tommasolaterza.com): the full site
-- [LinkedIn](https://www.linkedin.com/in/tommaso-laterza/): professional profile
-- [GitHub](https://github.com/tommasoltrz): code
+- [Portfolio](https://tommasolaterza.com/)
+- [LinkedIn](https://www.linkedin.com/in/tommaso-laterza/)
+- [GitHub](https://github.com/tommasoltrz)
 
 ## Optional
 
-- [Privacy Policy](https://tommasolaterza.com/privacy): analytics and data handling
-- [Cookies](https://tommasolaterza.com/cookies): browser storage used by the site
+- [Privacy Policy](https://tommasolaterza.com/privacy)
+- [Cookies and Browser Storage](https://tommasolaterza.com/cookies)

@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { Section } from "./section";
+
+const REFRESH_INTERVAL = 60_000;
 
 interface SpotifyData {
-  isPlaying: boolean;
   title: string;
   artist: string;
   albumImageUrl: string;
@@ -12,47 +14,65 @@ interface SpotifyData {
 }
 
 export function SpotifyNowPlaying() {
-  const [data, setData] = useState<SpotifyData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  // undefined while loading the first time, null when no track is available.
+  const [data, setData] = useState<SpotifyData | null>();
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setIsLoading(true);
-        const res = await fetch("/api/spotify");
-        if (!res.ok) throw new Error("Failed to fetch");
-        const data = await res.json();
-        if (data.error) throw new Error(data.error);
-        setData(data);
-        setError(null);
-      } catch (e) {
-        console.error("Error fetching Spotify data:", e);
-        setError(e instanceof Error ? e.message : "Something went wrong");
-      } finally {
-        setIsLoading(false);
-      }
-    };
+    let timer: number;
+    let nextRefresh = 0;
+    let refreshing = false;
+    const controller = new AbortController();
 
-    fetchData();
-    // Refresh data every minute
-    const interval = setInterval(fetchData, 60000);
-    return () => clearInterval(interval);
+    function scheduleRefresh() {
+      window.clearTimeout(timer);
+      if (document.hidden || refreshing || controller.signal.aborted) return;
+      timer = window.setTimeout(refresh, Math.max(0, nextRefresh - Date.now()));
+    }
+
+    async function refresh() {
+      if (document.hidden) return;
+      refreshing = true;
+      try {
+        const res = await fetch("/api/spotify", { signal: controller.signal });
+        const track = res.ok ? await res.json() : null;
+        setData(track?.songUrl ? track : null);
+      } catch {
+        if (controller.signal.aborted) return;
+        setData(null);
+      }
+      refreshing = false;
+      nextRefresh = Date.now() + REFRESH_INTERVAL;
+      scheduleRefresh();
+    }
+
+    scheduleRefresh();
+    document.addEventListener("visibilitychange", scheduleRefresh);
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", scheduleRefresh);
+    };
   }, []);
 
-  if (error) return null;
-  if (isLoading || !data) {
-    return (
-      <div className="flex items-center gap-[18px]">
-        <div className="w-[74px] h-[74px] bg-accent animate-pulse motion-reduce:animate-none rounded-md" />
-        <div className="flex flex-col gap-2">
-          <div className="w-40 h-4 bg-accent animate-pulse motion-reduce:animate-none rounded" />
-          <div className="w-24 h-3 bg-accent animate-pulse motion-reduce:animate-none rounded" />
+  if (data === null) return null;
+  return (
+    <Section title="Recently played" bodyClassName="pt-6">
+      {data ? (
+        <Track data={data} />
+      ) : (
+        <div className="flex items-center gap-[18px]">
+          <div className="w-[74px] h-[74px] bg-accent animate-pulse motion-reduce:animate-none rounded-md" />
+          <div className="flex flex-col gap-2">
+            <div className="w-40 h-4 bg-accent animate-pulse motion-reduce:animate-none rounded" />
+            <div className="w-24 h-3 bg-accent animate-pulse motion-reduce:animate-none rounded" />
+          </div>
         </div>
-      </div>
-    );
-  }
+      )}
+    </Section>
+  );
+}
 
+function Track({ data }: { data: SpotifyData }) {
   return (
     <a
       href={data.songUrl}

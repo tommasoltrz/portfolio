@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Roboto_Mono } from "next/font/google";
 import Script from "next/script";
+import { profile } from "@/lib/profile";
 import "./globals.css";
 
 const inter = Inter({
@@ -20,46 +21,12 @@ import { Footer } from "./components/footer";
 import { FloatingControls } from "./components/floating-controls";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tommasolaterza.com"),
-  title: "Tommaso Laterza",
-  description:
-    "Tommaso Laterza's personal website - Software Engineer and Web Developer specializing in modern web technologies, and scalable applications",
-  keywords: [
-    "Tommaso Laterza",
-    "Software Engineer",
-    "Engineering Manager",
-    "Lead Web Developer",
-    "Full Stack Developer",
-    "React Developer",
-    "TypeScript",
-    "Team Management",
-    "Product Management",
-    "Software Development",
-    "Interaction Designer",
-    "Product Designer",
-    "UI/UX Designer",
-    "Frontend Developer",
-  ],
-  authors: [{ name: "Tommaso Laterza" }],
-  creator: "Tommaso Laterza",
-  publisher: "Tommaso Laterza",
+  metadataBase: new URL(profile.url),
+  title: profile.name,
+  authors: [{ name: profile.name }],
+  creator: profile.name,
+  publisher: profile.name,
   robots: "index, follow",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://tommasolaterza.com",
-    title: "Tommaso Laterza - Software Engineer",
-    description:
-      "Tommaso Laterza's personal website - Software Engineer and Web Developer specializing in modern web technologies, cloud solutions, and scalable applications",
-    siteName: "Tommaso Laterza",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tommaso Laterza - Software Engineer",
-    description:
-      "Tommaso Laterza's personal website - Software Engineer and Web Developer specializing in modern web technologies",
-    creator: "@tommasolaterza",
-  },
   icons: {
     icon: { url: "/favicon.png", type: "image/png", sizes: "512x512" },
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
@@ -73,6 +40,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="describedby" type="text/plain" href="/llms.txt" />
+      </head>
       <body
         className={`${inter.variable} ${robotoMono.variable} font-sans antialiased`}
       >
