@@ -1,8 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { profile } from "@/lib/profile";
 
 export function Header() {
+  const Name = usePathname() === "/" ? "h1" : "span";
+
   return (
     <header className="w-full flex justify-between items-center">
       <Link
@@ -17,7 +22,7 @@ export function Header() {
           priority
           className="h-10 w-10 rounded-full bg-muted object-cover sm:h-12 sm:w-12"
         />
-        <h1 className="text-lg font-[550]">{profile.name}</h1>
+        <Name className="text-lg font-[550]">{profile.name}</Name>
       </Link>
     </header>
   );
