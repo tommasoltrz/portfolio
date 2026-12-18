@@ -323,7 +323,7 @@ export default function Home() {
           />
           <SkillCategory
             category="AI-Assisted Engineering"
-            stack={["LLMs for coding, debugging, observability, and delivery automation"]}
+            stack={["LLMs for coding, debugging, observability, delivery automation"]}
           />
       </Section>
 
