@@ -1,179 +1,101 @@
-import { NextResponse } from "next/server";
-
-// Add runtime config to prevent edge caching
 export const runtime = "edge";
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
 
-const client_id = process.env.SPOTIFY_CLIENT_ID;
-const client_secret = process.env.SPOTIFY_CLIENT_SECRET;
-const refresh_token = process.env.SPOTIFY_REFRESH_TOKEN;
+const TOKEN_ENDPOINT = "https://accounts.spotify.com/api/token";
+const RECENTLY_PLAYED_ENDPOINT =
+  "https://api.spotify.com/v1/me/player/recently-played?limit=1";
 
-if (!client_id || !client_secret || !refresh_token) {
-  throw new Error("Missing required Spotify API credentials");
+// Only the public track metadata is shared through the CDN.
+const cacheHeaders = {
+  "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
+};
+
+let token: { value: string; expiresAt: number } | undefined;
+
+async function getAccessToken() {
+  if (token && Date.now() < token.expiresAt) return token.value;
+
+  const clientId = process.env.SPOTIFY_CLIENT_ID;
+  const secret = process.env.SPOTIFY_CLIENT_SECRET;
+  const refreshToken = process.env.SPOTIFY_REFRESH_TOKEN;
+  if (!clientId || !secret || !refreshToken) {
+    throw new Error("Missing Spotify configuration");
+  }
+
+  const response = await fetch(TOKEN_ENDPOINT, {
+    method: "POST",
+    headers: {
+      Authorization: `Basic ${btoa(`${clientId}:${secret}`)}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: new URLSearchParams({
+      grant_type: "refresh_token",
+      refresh_token: refreshToken,
+    }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) {
+    throw new Error(`Spotify token request failed (${response.status})`);
+  }
+
+  const { access_token, expires_in } = await response.json();
+  if (!access_token) throw new Error("Missing Spotify access token");
+
+  token = {
+    value: access_token,
+    expiresAt: Date.now() + (expires_in - 60) * 1000,
+  };
+  return token.value;
 }
 
-const basic = Buffer.from(`${client_id}:${client_secret}`).toString("base64");
-const NOW_PLAYING_ENDPOINT = `https://api.spotify.com/v1/me/player/recently-played?limit=1`;
-const TOKEN_ENDPOINT = `https://accounts.spotify.com/api/token`;
-
-const getAccessToken = async () => {
-  try {
-    console.log("Requesting access token...");
-    const response = await fetch(TOKEN_ENDPOINT, {
-      method: "POST",
-      headers: {
-        Authorization: `Basic ${basic}`,
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: new URLSearchParams({
-        grant_type: "refresh_token",
-        refresh_token: refresh_token,
-      }).toString(),
-    });
-
-    if (!response.ok) {
-      const error = await response.text();
-      console.error("Token response error:", {
-        status: response.status,
-        statusText: response.statusText,
-        error,
-      });
-      throw new Error(`Failed to get access token: ${error}`);
-    }
-
-    const data = await response.json();
-    console.log("Successfully got access token");
-    return data;
-  } catch (error) {
-    console.error("Token request failed:", error);
-    throw error;
-  }
-};
-
-const getRecentlyPlayed = async () => {
-  const { access_token } = await getAccessToken();
-  console.log("Fetching recently played tracks...");
-  const response = await fetch(NOW_PLAYING_ENDPOINT, {
-    headers: {
-      Authorization: `Bearer ${access_token}`,
-    },
+async function fetchTrack() {
+  return fetch(RECENTLY_PLAYED_ENDPOINT, {
+    headers: { Authorization: `Bearer ${await getAccessToken()}` },
     cache: "no-store",
+    signal: AbortSignal.timeout(8000),
   });
+}
 
+async function getRecentlyPlayed() {
+  let response = await fetchTrack();
+  if (response.status === 401) {
+    token = undefined;
+    response = await fetchTrack();
+  }
   if (!response.ok) {
-    console.error("Failed to fetch tracks:", {
-      status: response.status,
-      statusText: response.statusText,
-    });
-    throw new Error("Failed to fetch recently played tracks");
+    if (response.status === 401) token = undefined;
+    throw new Error(`Spotify track request failed (${response.status})`);
   }
 
-  return response.json();
-};
+  const { items } = await response.json();
+  const track = items?.[0]?.track;
+  const title = track?.name;
+  const artist = track?.artists?.map((a: { name: string }) => a.name).join(", ");
+  const albumImageUrl = track?.album?.images?.[0]?.url;
+  const songUrl = track?.external_urls?.spotify;
+
+  if (!title || !artist || !albumImageUrl || !songUrl) return null;
+  return { title, artist, albumImageUrl, songUrl };
+}
+
+// Concurrent requests to a warm instance can share the same Spotify lookup.
+let pending: ReturnType<typeof getRecentlyPlayed> | undefined;
 
 export async function GET() {
   try {
-    const { items } = await getRecentlyPlayed();
-
-    if (!items?.length) {
-      console.log("No recently played tracks found");
-      return new NextResponse(
-        JSON.stringify({ error: "No recently played tracks found" }),
-        {
-          status: 200,
-          headers: {
-            "Content-Type": "application/json",
-            "Cache-Control":
-              "no-store, no-cache, must-revalidate, proxy-revalidate",
-            Pragma: "no-cache",
-            Expires: "0",
-            "Surrogate-Control": "no-store",
-          },
-        }
-      );
-    }
-
-    const track = items[0].track;
-
-    if (!track) {
-      return new NextResponse(
-        JSON.stringify({ error: "Track data is missing" }),
-        {
-          status: 200,
-          headers: {
-            "Content-Type": "application/json",
-            "Cache-Control":
-              "no-store, no-cache, must-revalidate, proxy-revalidate",
-            Pragma: "no-cache",
-            Expires: "0",
-            "Surrogate-Control": "no-store",
-          },
-        }
-      );
-    }
-
-    const title = track.name;
-    const artist = track.artists
-      .map((artist: { name: string }) => artist.name)
-      .join(", ");
-    const albumImageUrl = track.album.images[0]?.url;
-    const songUrl = track.external_urls.spotify;
-
-    if (!title || !artist || !albumImageUrl || !songUrl) {
-      return new NextResponse(
-        JSON.stringify({ error: "Missing required track data" }),
-        {
-          status: 200,
-          headers: {
-            "Content-Type": "application/json",
-            "Cache-Control":
-              "no-store, no-cache, must-revalidate, proxy-revalidate",
-            Pragma: "no-cache",
-            Expires: "0",
-            "Surrogate-Control": "no-store",
-          },
-        }
-      );
-    }
-
-    console.log("Returning track data:", { title, artist });
-    return new NextResponse(
-      JSON.stringify({
-        title,
-        artist,
-        albumImageUrl,
-        songUrl,
-      }),
-      {
-        status: 200,
-        headers: {
-          "Content-Type": "application/json",
-          "Cache-Control":
-            "no-store, no-cache, must-revalidate, proxy-revalidate",
-          Pragma: "no-cache",
-          Expires: "0",
-          "Surrogate-Control": "no-store",
-        },
-      }
+    pending ??= getRecentlyPlayed().finally(() => {
+      pending = undefined;
+    });
+    const track = await pending;
+    return Response.json(track, { headers: cacheHeaders });
+  } catch (error) {
+    console.error(
+      "Spotify unavailable",
+      error instanceof Error ? error.message : "Unknown error"
     );
-  } catch (e) {
-    console.error("Error fetching Spotify data:", e);
-    return new NextResponse(
-      JSON.stringify({
-        error: e instanceof Error ? e.message : "Internal Server Error",
-      }),
-      {
-        status: 500,
-        headers: {
-          "Content-Type": "application/json",
-          "Cache-Control":
-            "no-store, no-cache, must-revalidate, proxy-revalidate",
-          Pragma: "no-cache",
-          Expires: "0",
-          "Surrogate-Control": "no-store",
-        },
-      }
+    return Response.json(
+      { error: "Spotify unavailable" },
+      { status: 503, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

@@ -374,9 +374,7 @@ export default function Home() {
           />
       </Section>
 
-      <Section title="Recently played" bodyClassName="pt-6">
-          <SpotifyNowPlaying />
-      </Section>
+      <SpotifyNowPlaying />
     </>
   );
 }
