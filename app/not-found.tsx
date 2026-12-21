@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Printer404 } from "./components/printer-404";
+import { LazyPrinter404 } from "./components/lazy-printer-404";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -12,7 +12,7 @@ export default function NotFound() {
       <h1 className="sr-only">Page not found</h1>
       {/* On larger screens the height follows the window, so the header and
           footer stay in view without scrolling. */}
-      <Printer404 className="w-[52%] sm:h-[clamp(190px,calc(100svh-440px),255px)] sm:w-auto" />
+      <LazyPrinter404 className="w-[52%] sm:h-[clamp(190px,calc(100svh-440px),255px)] sm:w-auto" />
     </div>
   );
 }

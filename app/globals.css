@@ -2,13 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* How much of the 404 printer's sheet is still inside. Typed, so it can animate. */
-@property --print-feed {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
 @layer base {
   :root {
     --background: 0 0% 99.2157%; /* #fdfdfd */

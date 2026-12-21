@@ -70,29 +70,6 @@ export default {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
-  		},
-  		// The 404 printer: the sheet feeds out in a few pushes while the printer
-  		// rattles. Both run for the same 2.4s after the same delay.
-  		// The feed is in the sheet's own SVG units: it is 193 tall. Every slice of
-  		// the sheet reads this one value, so they can't drift apart by a pixel.
-  		keyframes: {
-  			'print-feed': {
-  				'0%': { '--print-feed': '193px' },
-  				'16%, 21%': { '--print-feed': '162px' },
-  				'49%, 54%': { '--print-feed': '91px' },
-  				'86%, 90%': { '--print-feed': '14px' },
-  				'100%': { '--print-feed': '0px' },
-  			},
-  			'print-rattle': {
-  				'25%': { transform: 'translate(0.4px, -0.3px)' },
-  				'75%': { transform: 'translate(-0.4px, 0.3px)' },
-  			},
-  			'print-shadow': { '0%, 20%': { opacity: '0' } },
-  		},
-  		animation: {
-  			'print-feed': 'print-feed 2.4s linear 500ms backwards',
-  			'print-rattle': 'print-rattle 120ms linear 500ms 20',
-  			'print-shadow': 'print-shadow 2.4s linear 500ms backwards',
   		}
   	}
   },

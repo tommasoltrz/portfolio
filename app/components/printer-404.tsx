@@ -16,6 +16,7 @@ import printerFront from "@/public/404/printer-front.webp";
 import printerFrontDark from "@/public/404/printer-front-dark.webp";
 import printerShadow from "@/public/404/printer-shadow.webp";
 import sheetShadow from "@/public/404/sheet-shadow.webp";
+import styles from "./printer-404.module.css";
 import {
   BAR_AT,
   FRAME,
@@ -29,7 +30,7 @@ import {
 } from "./printer-404-sheet";
 
 const layer = "absolute h-auto max-w-none";
-const feed = "[transform:translateY(var(--print-feed))]";
+const MAX_LOOSE_SHEETS = 3;
 
 // Positions below are in pixels of the original render, inside its frame.
 const place = (left: number, top: number, width: number) => ({
@@ -197,12 +198,11 @@ function Sheet({
   return (
     <div
       ref={layerRef}
-      className="group absolute inset-0 origin-top-left motion-safe:animate-print-feed cursor-grab touch-none select-none data-[held]:cursor-grabbing data-[loose]:z-20"
+      className={`${styles.sheet} group absolute inset-0 origin-top-left cursor-grab touch-none select-none data-[held]:cursor-grabbing data-[loose]:z-20`}
     >
       <svg
         viewBox={`0 0 ${FRAME.width} ${FRAME.height}`}
-        // It lifts a little under the cursor, to say it can be pulled.
-        className="h-full w-full overflow-visible font-sans transition-[translate] duration-200 group-hover:[translate:0_-0.6%] motion-safe:animate-print-rattle"
+        className={`${styles.rattle} h-full w-full overflow-visible font-sans`}
         aria-hidden="true"
       >
         {PASSES.map((print) =>
@@ -211,7 +211,7 @@ function Sheet({
               <g data-tear={index === straight ? (print === "paper" ? "paper" : "ink") : undefined}>
                 <use
                   href={`#sheet-${print}`}
-                  className={`${feed} ${print === "paper" && index !== straight ? "pointer-events-auto" : ""}`}
+                  className={`${styles.feed} ${print === "paper" && index !== straight ? "pointer-events-auto" : ""}`}
                 />
               </g>
             </SliceWindow>
@@ -226,7 +226,7 @@ function Sheet({
               height={slices[straight].height}
               fill="url(#slot-shade)"
               data-tear="paper"
-              className="motion-safe:animate-print-shadow"
+              className={styles.shadow}
             />
           </SliceWindow>
         </g>
@@ -235,7 +235,7 @@ function Sheet({
             <use
               href="#sheet-paper"
               fill="transparent"
-              className={`${feed} pointer-events-auto`}
+              className={`${styles.feed} pointer-events-auto`}
             />
           </g>
         </SliceWindow>
@@ -260,7 +260,7 @@ function PrinterImage({
   style: CSSProperties;
   preload?: boolean;
 }) {
-  const shared = `${layer} motion-safe:animate-print-rattle ${className}`;
+  const shared = `${layer} ${styles.rattle} ${className}`;
   const props = {
     style,
     unoptimized: true,
@@ -339,7 +339,7 @@ export function Printer404({ className }: { className?: string }) {
           unoptimized
           loading="eager"
           data-replay
-          className={`${layer} opacity-60 motion-safe:animate-print-shadow`}
+          className={`${layer} opacity-60 ${styles.shadow}`}
           style={place(-289.0, 687.0, 1166.0)}
         />
       </div>
@@ -357,7 +357,7 @@ export function Printer404({ className }: { className?: string }) {
           key={id}
           ref={id === newest ? newestRef : undefined}
           blockColor={BLOCK_COLORS[id % BLOCK_COLORS.length]}
-          onTear={() => setSheets((all) => [...all, all[all.length - 1] + 1])}
+          onTear={() => setSheets((all) => [...all.slice(-MAX_LOOSE_SHEETS), id + 1])}
           onGone={() => setSheets((all) => all.filter((other) => other !== id))}
         />
       ))}
@@ -374,6 +374,9 @@ export function Printer404({ className }: { className?: string }) {
         type="button"
         aria-label="Print another sheet"
         data-pressed={isPressed || undefined}
+        onKeyDown={(event) => {
+          if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
+        }}
         onClick={press}
         className="peer pointer-events-auto absolute z-10 -skew-y-[13deg] outline-none [-webkit-tap-highlight-color:transparent]"
         style={{ ...place(566, 692, 210), height: "7.2%" }}

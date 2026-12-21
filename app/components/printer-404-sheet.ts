@@ -473,7 +473,14 @@ export function makeRippable(
 
   function onPointerEnd(event: PointerEvent) {
     if (event.pointerId !== pointer?.id) return;
-    const thrown = pointerVelocity(performance.now());
+    // A flick can cross the tear threshold and end between two frames.
+    // Apply the release point without advancing the simulation clock.
+    if (event.type === "pointerup") {
+      onPointerMove(event);
+      if (state === "attached") pull(0);
+      else carry(0, performance.now());
+    }
+    const thrown = event.type === "pointerup" ? pointerVelocity(performance.now()) : { x: 0, y: 0 };
     pointer = null;
     delete layer.dataset.held;
     if (state === "loose") letGo(thrown);
@@ -483,11 +490,15 @@ export function makeRippable(
   layer.addEventListener("pointermove", onPointerMove);
   layer.addEventListener("pointerup", onPointerEnd);
   layer.addEventListener("pointercancel", onPointerEnd);
+  layer.addEventListener("lostpointercapture", onPointerEnd);
 
   return {
     /** Throws the sheet out of the printer, without a hand. */
     eject() {
       if (state !== "attached" || pointer) return;
+      // Allow partial prints, but only once the leading edge clears the bar.
+      const feed = parseFloat(getComputedStyle(layer).getPropertyValue("--print-feed"));
+      if (feed >= BAR_AT) return;
       scale = layer.offsetWidth / FRAME.width;
       detach();
       const side = tearSide || (Math.random() < 0.5 ? -1 : 1);
@@ -500,6 +511,7 @@ export function makeRippable(
       layer.removeEventListener("pointermove", onPointerMove);
       layer.removeEventListener("pointerup", onPointerEnd);
       layer.removeEventListener("pointercancel", onPointerEnd);
+      layer.removeEventListener("lostpointercapture", onPointerEnd);
     },
   };
 }
