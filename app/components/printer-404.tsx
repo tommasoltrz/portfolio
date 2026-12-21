@@ -260,20 +260,20 @@ function PrinterImage({
   style: CSSProperties;
   preload?: boolean;
 }) {
-  const shared = `${layer} ${styles.rattle} ${className}`;
   const props = {
-    style,
     unoptimized: true,
     decoding: "sync",
     preload,
     loading: preload ? undefined : ("eager" as const),
   } as const;
 
+  // Keep the rattle on a persistent layer. Showing a previously hidden image
+  // would otherwise start its animation again on every theme change.
   return (
-    <>
-      <Image {...props} src={light} alt={alt} data-replay className={`${shared} dark:hidden`} />
-      <Image {...props} src={dark} alt={alt} data-replay className={`${shared} hidden dark:block`} />
-    </>
+    <div data-replay style={style} className={`${layer} ${styles.rattle} ${className}`}>
+      <Image {...props} src={light} alt={alt} className="h-auto w-full dark:hidden" />
+      <Image {...props} src={dark} alt={alt} className="hidden h-auto w-full dark:block" />
+    </div>
   );
 }
 
