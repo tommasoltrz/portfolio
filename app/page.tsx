@@ -215,25 +215,6 @@ export default function Home() {
           />
 
           <JobExperience
-            role="Senior Frontend Engineer"
-            company="BOOM"
-            companyUrl="https://www.linkedin.com/company/boom-imagestudio/"
-            timeFrame="2022"
-            summary="Built in-browser image-editing features for an automated visual-content platform at an early-stage startup."
-            intro="BOOM was an Italian startup (Forbes 30 Under 30) building automated visual content management. The product was browser-based image editing; the company didn't survive, but the engineering problems were fun."
-            bullets={[
-              {
-                lead: "In-browser image editing: ",
-                body: "Built editing tools for manipulating large visual assets directly in the browser — the technical core of the product.",
-              },
-              {
-                lead: "Standards & mentorship: ",
-                body: "Set code-quality practices and mentored junior developers through a fast, high-pressure delivery cycle.",
-              },
-            ]}
-          />
-
-          <JobExperience
             role="Design Technologist"
             company="frog"
             companyUrl="https://www.frogdesign.com"
