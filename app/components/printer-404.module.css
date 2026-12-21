@@ -1,0 +1,51 @@
+/* All slices read the same offset, in sheet units, so their edges stay aligned. */
+@property --print-feed {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.feed {
+  transform: translateY(var(--print-feed, 0px));
+}
+
+@keyframes print {
+  0% { --print-feed: 193px; }
+  16%, 21% { --print-feed: 162px; }
+  49%, 54% { --print-feed: 91px; }
+  86%, 90% { --print-feed: 14px; }
+  100% { --print-feed: 0px; }
+}
+
+@keyframes rattle {
+  25% { transform: translate(0.4px, -0.3px); }
+  75% { transform: translate(-0.4px, 0.3px); }
+}
+
+@keyframes shadow {
+  0%, 20% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet {
+    animation: print 2.4s linear 500ms backwards;
+  }
+
+  .rattle {
+    animation: rattle 120ms linear 500ms 20;
+  }
+
+  .shadow {
+    animation: shadow 2.4s linear 500ms backwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .sheet > svg {
+    transition: translate 200ms ease;
+  }
+
+  .sheet:hover > svg {
+    translate: 0 -0.6%;
+  }
+}
