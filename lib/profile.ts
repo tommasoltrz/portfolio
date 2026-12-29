@@ -2,7 +2,7 @@ export const profile = {
   name: "Tommaso Laterza",
   url: "https://tommasolaterza.com/",
   image: "/profile-terracotta.webp",
-  email: "tommasoltrz@gmail.com",
+  email: "hello@tommasolaterza.com",
   jobTitle: "Staff Frontend Engineer",
   employer: {
     name: "Stedi",
